@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="DW MCP Guard — Deterministic MCP Security">
+  <defs>
+    <linearGradient id="gbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0C0D"/>
+      <stop offset="100%" stop-color="#111316"/>
+    </linearGradient>
+    <radialGradient id="gglow" cx="25%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#C6FF3D" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#C6FF3D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="300" rx="16" fill="url(#gbg)" stroke="#23272B" stroke-width="1.5"/>
+  <rect width="1200" height="300" rx="16" fill="url(#gglow)"/>
+
+  <g stroke="#181B1F" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="300"/>
+    <line x1="1120" y1="0" x2="1120" y2="300"/>
+  </g>
+
+  <!-- Brand lockup: Shield + DW▪ GUARD -->
+  <g transform="translate(80, 76)">
+    <g fill="none" stroke="#C6FF3D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 -26 L40 -19 V-6 C40 6 32 14 22 18 C12 14 4 6 4 -6 V-19 Z"/>
+      <polyline points="14 -5 20 1 30 -10"/>
+    </g>
+    <text x="58" y="4" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="1.2">DW</text>
+    <rect x="116" y="-14" width="10" height="10" rx="1.5" fill="#C6FF3D"/>
+    <text x="136" y="4" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="1.2">GUARD</text>
+    <text x="1040" y="-4" text-anchor="end" fill="#6B7280" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.5">STANDALONE LIBRARY</text>
+  </g>
+
+  <!-- Title & subtitle -->
+  <g transform="translate(80, 152)">
+    <text x="0" y="0" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.6">Deterministic MCP security.</text>
+    <text x="0" y="38" fill="#A1A1AA" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="400">Zero-dependency fail-closed runtime guard library for MCP servers &amp; gateways.</text>
+  </g>
+
+  <!-- Pills -->
+  <g transform="translate(80, 232)" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" letter-spacing="0.8">
+    <rect x="0" y="0" width="118" height="28" rx="6" fill="#12170D" stroke="#C6FF3D" stroke-opacity="0.55"/>
+    <text x="59" y="18" text-anchor="middle" fill="#C6FF3D">STDLIB ONLY</text>
+
+    <rect x="130" y="0" width="124" height="28" rx="6" fill="#12170D" stroke="#C6FF3D" stroke-opacity="0.55"/>
+    <text x="192" y="18" text-anchor="middle" fill="#C6FF3D">PYTHON 3.11+</text>
+
+    <rect x="266" y="0" width="106" height="28" rx="6" fill="#12170D" stroke="#C6FF3D" stroke-opacity="0.55"/>
+    <text x="319" y="18" text-anchor="middle" fill="#C6FF3D">APACHE-2.0</text>
+
+    <rect x="384" y="0" width="76" height="28" rx="6" fill="#12170D" stroke="#C6FF3D" stroke-opacity="0.55"/>
+    <text x="422" y="18" text-anchor="middle" fill="#C6FF3D">V1.3.4</text>
+  </g>
+</svg>

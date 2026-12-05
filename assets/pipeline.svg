@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="DW MCP Guard Runtime Pipeline">
+  <rect width="1200" height="280" rx="16" fill="#0B0C0D" stroke="#23272B" stroke-width="1.5"/>
+
+  <text x="54" y="46" fill="#9CA3AF" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="1.6">FAIL-CLOSED REQUEST / RESPONSE PIPELINE</text>
+
+  <!-- Connector backbone -->
+  <line x1="150" y1="146" x2="1050" y2="146" stroke="#C6FF3D" stroke-width="2.5"/>
+
+  <!-- Step 1 -->
+  <g transform="translate(50, 78)">
+    <rect width="194" height="136" rx="12" fill="#141618" stroke="#2D3136" stroke-width="1.5"/>
+    <text x="16" y="30" fill="#C6FF3D" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">01 / INGRESS</text>
+    <text x="16" y="58" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700">Auth &amp; Rate</text>
+    <text x="16" y="84" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12.5">Scoped Bearer SHA-256</text>
+    <text x="16" y="102" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12.5">OAuth 2.1 · CIDR proxies</text>
+    <text x="16" y="120" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12.5">Per-client rate limit</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g transform="translate(274, 78)">
+    <rect width="194" height="136" rx="12" fill="#141618" stroke="#2D3136" stroke-width="1.5"/>
+    <text x="16" y="30" fill="#C6FF3D" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">02 / PRE-CALL</text>
+    <text x="16" y="58" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700">Schema &amp; Taint</text>
+    <text x="16" y="84" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12.5">Input schema validation</text>
+    <text x="16" y="102" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12.5">CaMeL-lite sink guard</text>
+    <text x="16" y="120" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12.5">Circuit breaker check</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g transform="translate(498, 78)">
+    <rect width="194" height="136" rx="12" fill="#13190C" stroke="#C6FF3D" stroke-width="2"/>
+    <text x="16" y="30" fill="#C6FF3D" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">03 / EXECUTION</text>
+    <text x="16" y="58" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700">Handler / HITL</text>
+    <text x="16" y="84" fill="#D1D5DB" font-family="Inter, sans-serif" font-size="12.5">HMAC Webhook HITL</text>
+    <text x="16" y="102" fill="#D1D5DB" font-family="Inter, sans-serif" font-size="12.5">Bounded stdio/HTTP</text>
+    <text x="16" y="120" fill="#D1D5DB" font-family="Inter, sans-serif" font-size="12.5">oneOf approval contract</text>
+  </g>
+
+  <!-- Step 4 -->
+  <g transform="translate(722, 78)">
+    <rect width="194" height="136" rx="12" fill="#141618" stroke="#2D3136" stroke-width="1.5"/>
+    <text x="16" y="30" fill="#C6FF3D" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">04 / EGRESS</text>
+    <text x="16" y="58" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700">OutputGuard</text>
+    <text x="16" y="84" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12.5">Secret &amp; PEM redaction</text>
+    <text x="16" y="102" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12.5">Prompt injection screen</text>
+    <text x="16" y="120" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12.5">JSON expansion &amp; cap</text>
+  </g>
+
+  <!-- Step 5 -->
+  <g transform="translate(946, 78)">
+    <rect width="204" height="136" rx="12" fill="#141618" stroke="#2D3136" stroke-width="1.5"/>
+    <text x="16" y="30" fill="#C6FF3D" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">05 / AUDIT</text>
+    <text x="16" y="58" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700">Taint &amp; Metrics</text>
+    <text x="16" y="84" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12.5">Record tainted context</text>
+    <text x="16" y="102" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12.5">GuardEvent callbacks</text>
+    <text x="16" y="120" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12.5">Prometheus /metrics</text>
+  </g>
+</svg>

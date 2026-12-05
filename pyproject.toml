@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dw-mcp-guard"
+dynamic = ["version"]
+description = "Zero-Trust MCP guard library: fail-closed output filtering, scoped Bearer auth, rate limiting, circuit breaker, HITL adapter, and telemetry."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "SECURITY.md"]
+requires-python = ">=3.11"
+authors = [
+    {name = "DW Design"},
+]
+keywords = ["mcp", "security", "ai-agents", "guardrails", "zero-trust", "json-rpc"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/dw-design-org/dw-mcp-guard"
+Repository = "https://github.com/dw-design-org/dw-mcp-guard"
+Security = "https://github.com/dw-design-org/dw-mcp-guard/blob/main/SECURITY.md"
+
+[tool.setuptools.packages.find]
+include = ["dw_mcp_guard*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "dw_mcp_guard.__version__"}
