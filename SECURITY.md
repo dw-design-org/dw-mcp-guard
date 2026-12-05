@@ -11,7 +11,7 @@
 
 Please **do not open public GitHub issues** for security vulnerabilities.
 
-- Report vulnerabilities privately via GitHub Private Vulnerability Reporting on the repository **Security** tab (or direct maintainer contact listed before public release).
+- Report vulnerabilities privately via GitHub Private Vulnerability Reporting on the repository **Security** tab.
 - Include reproduction steps, affected version, Python runtime, and proof-of-concept details.
 - Initial acknowledgment target: within 72 hours.
 

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a Security Vulnerability (Private)
+    url: https://github.com/dw-design-org/dw-mcp-guard/security/advisories/new
+    about: Please report security vulnerabilities privately via GitHub Private Vulnerability Reporting.
+  - name: Governance Gateway (DW Core)
+    url: https://github.com/dw-design-org/dw-core
+    about: Issues related to the dwcore CLI, TOML policy gateway, SQLite ledger, or DW Approve UI belong in dw-core.

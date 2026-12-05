@@ -1,0 +1,32 @@
+name: Feature or enhancement request
+description: Propose an improvement to dw-mcp-guard security controls or documentation
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: Describe the security or developer-experience gap you want to address.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach
+      description: How should this work using Python >= 3.11 standard library only (zero external dependencies) and deployment-neutral configuration?
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Module area
+      options:
+        - OutputGuard / Redaction
+        - CaMeL-lite TaintTracker
+        - Auth / OAuth 2.1 / Rate Limiter
+        - Bounded Transports (HTTP / stdio)
+        - Schema Validation / HITL Envelope
+        - Documentation / DX
+    validations:
+      required: true

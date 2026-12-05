@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" width="1200" height="330" role="img" aria-label="DW MCP Guard 5-stage fail-closed request and response pipeline">
+  <defs>
+    <pattern id="pipe-dots-light" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="2" height="2" fill="#57606A" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="330" rx="14" fill="#F8F9FA" stroke="#D0D7DE" stroke-width="1.5"/>
+  <rect width="1200" height="330" rx="14" fill="url(#pipe-dots-light)"/>
+
+  <text x="44" y="42" fill="#4D7800" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.5">FAIL-CLOSED REQUEST / RESPONSE PIPELINE</text>
+  <text x="1156" y="42" text-anchor="end" fill="#57606A" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11.5">STDLIB ONLY · PYTHON -I COMPATIBLE</text>
+
+  <line x1="140" y1="142" x2="1060" y2="142" stroke="#5C8A00" stroke-width="2.5"/>
+
+  <!-- Stage 1 -->
+  <g transform="translate(42, 72)">
+    <rect width="204" height="142" rx="10" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.4"/>
+    <text x="16" y="28" fill="#4D7800" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700">01 / INGRESS</text>
+    <text x="16" y="56" fill="#0B0C0D" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16.5" font-weight="700">Auth &amp; Rate</text>
+    <text x="16" y="82" fill="#424A53" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5">Scoped Bearer SHA-256</text>
+    <text x="16" y="102" fill="#424A53" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5">OAuth 2.1 · CIDR proxies</text>
+    <text x="16" y="122" fill="#424A53" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5">SlidingWindowRateLimiter</text>
+  </g>
+  <rect x="64" y="246" width="160" height="28" rx="6" fill="#FFEBE9" stroke="#CF222E"/>
+  <text x="144" y="264" text-anchor="middle" fill="#CF222E" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700">401 / 403 / 429 DENY</text>
+  <line x1="144" y1="214" x2="144" y2="246" stroke="#CF222E" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Stage 2 -->
+  <g transform="translate(268, 72)">
+    <rect width="204" height="142" rx="10" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.4"/>
+    <text x="16" y="28" fill="#4D7800" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700">02 / PRE-CALL</text>
+    <text x="16" y="56" fill="#0B0C0D" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16.5" font-weight="700">Schema &amp; Taint</text>
+    <text x="16" y="82" fill="#424A53" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5">inputSchema validation</text>
+    <text x="16" y="102" fill="#424A53" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5">CircuitBreaker (target)</text>
+    <text x="16" y="122" fill="#424A53" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5">CaMeL-lite taint_sink</text>
+  </g>
+  <rect x="290" y="246" width="160" height="28" rx="6" fill="#FFEBE9" stroke="#CF222E"/>
+  <text x="370" y="264" text-anchor="middle" fill="#CF222E" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700">FAIL-CLOSED BLOCK</text>
+  <line x1="370" y1="214" x2="370" y2="246" stroke="#CF222E" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Stage 3 -->
+  <g transform="translate(494, 72)">
+    <rect width="208" height="142" rx="10" fill="#F4FBE3" stroke="#5C8A00" stroke-width="2"/>
+    <text x="16" y="28" fill="#263D00" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700">03 / EXECUTION</text>
+    <text x="16" y="56" fill="#0B0C0D" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16.5" font-weight="700">Handler / HITL</text>
+    <text x="16" y="82" fill="#24292F" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5">Bounded stdio / HTTPS</text>
+    <text x="16" y="102" fill="#24292F" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5">HMAC WebhookHitlAdapter</text>
+    <text x="16" y="122" fill="#24292F" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5">oneOf approval envelope</text>
+  </g>
+  <rect x="518" y="246" width="160" height="28" rx="6" fill="#FFF8C5" stroke="#BF8700"/>
+  <text x="598" y="264" text-anchor="middle" fill="#9A6700" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700">SSE PROGRESS / CANCEL</text>
+  <line x1="598" y1="214" x2="598" y2="246" stroke="#BF8700" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Stage 4 -->
+  <g transform="translate(724, 72)">
+    <rect width="204" height="142" rx="10" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.4"/>
+    <text x="16" y="28" fill="#4D7800" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700">04 / EGRESS</text>
+    <text x="16" y="56" fill="#0B0C0D" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16.5" font-weight="700">OutputGuard</text>
+    <text x="16" y="82" fill="#424A53" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5">PEM, JWT, KV &amp; URL creds</text>
+    <text x="16" y="102" fill="#424A53" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5">Prompt injection mask</text>
+    <text x="16" y="122" fill="#424A53" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5">outputSchema + budget</text>
+  </g>
+  <rect x="746" y="246" width="160" height="28" rx="6" fill="#FFEBE9" stroke="#CF222E"/>
+  <text x="826" y="264" text-anchor="middle" fill="#CF222E" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700">MASK OR FAIL-CLOSED</text>
+  <line x1="826" y1="214" x2="826" y2="246" stroke="#CF222E" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Stage 5 -->
+  <g transform="translate(950, 72)">
+    <rect width="208" height="142" rx="10" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.4"/>
+    <text x="16" y="28" fill="#4D7800" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700">05 / AUDIT</text>
+    <text x="16" y="56" fill="#0B0C0D" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16.5" font-weight="700">Taint &amp; Metrics</text>
+    <text x="16" y="82" fill="#424A53" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5">Record tainted context</text>
+    <text x="16" y="102" fill="#424A53" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5">GuardEvent callbacks</text>
+    <text x="16" y="122" fill="#424A53" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="12.5">Prometheus /metrics</text>
+  </g>
+  <rect x="974" y="246" width="160" height="28" rx="6" fill="#E8FFB0" stroke="#5C8A00"/>
+  <text x="1054" y="264" text-anchor="middle" fill="#263D00" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700">SAFE MCP RESPONSE</text>
+  <line x1="1054" y1="214" x2="1054" y2="246" stroke="#5C8A00" stroke-width="1.5"/>
+
+  <text x="44" y="308" fill="#57606A" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11">Each stage short-circuits fail-closed on violation; policy refusals never trip the circuit breaker.</text>
+</svg>
