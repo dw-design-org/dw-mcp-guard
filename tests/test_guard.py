@@ -82,7 +82,7 @@ class TestPackage(unittest.TestCase):
         self.assertEqual([f for f in out.splitlines() if f.endswith((".pyc", ".pyo")) or "__pycache__" in f], [])
 
     def test_library_is_deployment_neutral(self):
-        motif = re.compile(r"dams|damien|homelab|hermes|192\.168\.", re.I)
+        motif = re.compile(r"/home/|/Users/|@gmail\.com|192\.168\.\d+\.\d+", re.I)
         leaks = [f"{f.name}:{i}" for f in sorted((ROOT / "dw_mcp_guard").glob("*.py"))
                  for i, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1) if motif.search(line)]
         self.assertEqual(leaks, [])

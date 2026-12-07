@@ -406,10 +406,10 @@ class MinifiedJsonNormalizationTests(unittest.TestCase):
             "incomplete_results": False,
             "items": [{
                 "id": 1483637120,
-                "name": "dw-core-essai",
-                "full_name": "avidflyer17/dw-core-essai",
+                "name": "sample-repo",
+                "full_name": "example-org/sample-repo",
                 "description": "Repository used for DW Core dogfooding and MCP integration verification",
-                "html_url": "https://github.com/avidflyer17/dw-core-essai",
+                "html_url": "https://github.com/example-org/sample-repo",
                 "stargazers_count": 0,
                 "forks_count": 0,
                 "open_issues_count": 3,
@@ -420,7 +420,7 @@ class MinifiedJsonNormalizationTests(unittest.TestCase):
         guard = OutputGuard(GuardPolicy(locale="en"), raw_verbs=frozenset({"github_search"}))
         res = guard.filter_text("github_search", payload)
         self.assertFalse(res.truncated)
-        self.assertIn('"full_name": "avidflyer17/dw-core-essai"', res.text)
+        self.assertIn('"full_name": "example-org/sample-repo"', res.text)
         self.assertIn('"updated_at": "2026-12-04T14:54:31Z"', res.text)
         self.assertIn("RAW EXTERNAL DATA", res.text)
 
