@@ -1,6 +1,6 @@
 """Zero-Trust guard middleware and MCP server toolkit (stdlib-only)."""
 
-__version__ = "1.3.4"
+__version__ = "1.3.5"
 
 from dw_mcp_guard.auth import ClientIdentity, ScopedBearerAuth, SlidingWindowRateLimiter, rotate_client_entry
 from dw_mcp_guard.circuit_breaker import CircuitBreaker

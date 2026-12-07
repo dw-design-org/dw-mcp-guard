@@ -1,6 +1,6 @@
 # Developer Integration Guide
 
-You can embed **`dw-mcp-guard`** (`1.3.4`) directly inside any standalone Python `>= 3.11` MCP server — with **zero external dependencies** and without running DW Core.
+You can embed **`dw-mcp-guard`** (`1.3.5`) directly inside any standalone Python `>= 3.11` MCP server — with **zero external dependencies** and without running DW Core.
 
 > **Back to overview**: [README](../README.md) · **Reference server**: [`examples/pme_server.py`](../examples/pme_server.py) · **Blueprint (FR)**: [`BLUEPRINT-PME.md`](../BLUEPRINT-PME.md)
 

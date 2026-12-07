@@ -5,7 +5,7 @@
     <img src="https://img.shields.io/github/actions/workflow/status/dw-design-org/dw-mcp-guard/ci.yml?branch=main&style=flat-square&label=CI&color=C6FF3D&labelColor=0B0C0D" alt="CI Status"/>
   </a>
   <a href="https://pypi.org/project/dw-mcp-guard/">
-    <img src="https://img.shields.io/badge/PyPI-dw--mcp--guard%201.3.4-C6FF3D?style=flat-square&labelColor=0B0C0D" alt="PyPI dw-mcp-guard 1.3.4"/>
+    <img src="https://img.shields.io/badge/PyPI-dw--mcp--guard%201.3.5-C6FF3D?style=flat-square&labelColor=0B0C0D" alt="PyPI dw-mcp-guard 1.3.5"/>
   </a>
   <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-FFFFFF?style=flat-square&labelColor=0B0C0D" alt="Python 3.11 to 3.14"/>
   <img src="https://img.shields.io/badge/dependencies-zero%20(stdlib%20only)-C6FF3D?style=flat-square&labelColor=0B0C0D" alt="Zero External Dependencies"/>
@@ -94,7 +94,7 @@ print(res.text)
 ## Install & Minimal Example
 
 ```bash
-pip install dw-mcp-guard==1.3.4
+pip install dw-mcp-guard==1.3.5
 ```
 
 ```python
@@ -150,7 +150,7 @@ Detailed architecture and native GitHub Mermaid diagrams live in [`docs/`](docs/
 | [**Security Pipeline & Decision Tree**](docs/security-pipeline.md) | 5-stage pipeline diagram, native decision tree, `dw-mcp-guard` vs. `DW Core` responsibility split |
 | [**OutputGuard & CaMeL-lite Taint**](docs/output-guard-and-taint.md) | Transformation pipeline diagram, `TaintTracker` state machine, synthetic walkthrough, honest heuristic & TTL limits |
 | [**Developer Integration Guide**](docs/integration-guide.md) | Standalone embedding architecture diagram, before/after server hardening, dual MCP protocol (`2024-11-05`–`2026-07-28`) |
-| [**Security Assurance**](docs/security-assurance.md) | Verified guarantees matrix mapped to 89 automated stdlib tests, ~30 MiB RSS footprint check, non-certification boundaries |
+| [**Security Assurance**](docs/security-assurance.md) | Verified guarantees matrix mapped to 90 automated stdlib tests, ~30 MiB RSS footprint check, non-certification boundaries |
 | [**Reference Blueprint (FR)**](BLUEPRINT-PME.md) | Complete dual-profile HTTPS deployment (`examples/pme_server.py`) |
 | [**MCP Elicitation vs. HITL**](docs/rd-mrtr-elicitation-tasks.md) | Why MCP client elicitation never replaces out-of-band human approval |
 

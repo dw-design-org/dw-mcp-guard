@@ -1,6 +1,6 @@
 # Security Pipeline & Decision Tree
 
-**`dw-mcp-guard`** (`1.3.4`) enforces a deterministic, fail-closed request and response pipeline inside any Python MCP server or gateway using **only** the Python `>= 3.11` standard library.
+**`dw-mcp-guard`** (`1.3.5`) enforces a deterministic, fail-closed request and response pipeline inside any Python MCP server or gateway using **only** the Python `>= 3.11` standard library.
 
 > **Back to overview**: [README](../README.md) · **Next**: [OutputGuard & CaMeL-lite Taint](output-guard-and-taint.md)
 

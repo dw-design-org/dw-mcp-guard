@@ -51,7 +51,7 @@
       <text x="362" y="18" text-anchor="middle" fill="#C6FF3D">APACHE-2.0</text>
 
       <rect x="436" y="0" width="96" height="28" rx="6" fill="#13190C" stroke="#C6FF3D" stroke-opacity="0.5"/>
-      <text x="484" y="18" text-anchor="middle" fill="#C6FF3D">V1.3.4</text>
+      <text x="484" y="18" text-anchor="middle" fill="#C6FF3D">V1.3.5</text>
 
       <rect x="544" y="0" width="150" height="28" rx="6" fill="#14171A" stroke="#3A414A"/>
       <text x="619" y="18" text-anchor="middle" fill="#D1D5DB">0 EXTERNAL DEPS</text>
