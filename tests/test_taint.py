@@ -291,6 +291,27 @@ class TestCamelLite(unittest.TestCase):
             with self.assertRaises(ValueError):
                 GuardedMcpApp(injection_threshold=bad)
 
+    def test_merged_values_deterministic_across_hashseed(self):
+        import json as _json
+        import os as _os
+        import subprocess as _sub
+        import sys as _sys
+
+        code = (
+            "import json; from dw_mcp_guard.taint import TaintTracker, SUSPICIOUS; "
+            "t = TaintTracker(); "
+            "t.record('c1', 'logs', SUSPICIOUS, 'inj', frozenset(f'tok_{i:04d}' for i in range(200))); "
+            "t.record('c1', 'logs', SUSPICIOUS, 'inj', frozenset(f'tok_{i:04d}' for i in range(150, 350))); "
+            "print(json.dumps(sorted(t.state('c1').sources[0].values)))"
+        )
+        outs = []
+        for seed in ("1", "2"):
+            env = {**_os.environ, "PYTHONHASHSEED": seed, "PYTHONPATH": str(ROOT)}
+            p = _sub.run([_sys.executable, "-c", code], env=env, capture_output=True, text=True, check=True)
+            outs.append(_json.loads(p.stdout))
+        self.assertEqual(len(outs[0]), 256)
+        self.assertEqual(outs[0], outs[1])
+
 
 if __name__ == "__main__":
     unittest.main()

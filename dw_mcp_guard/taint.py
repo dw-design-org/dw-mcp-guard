@@ -164,7 +164,7 @@ class TaintTracker:
                     if values is None or old.values is None:
                         values = None
                     else:
-                        values = frozenset(list(old.values | values)[:MAX_VALUES])
+                        values = frozenset(sorted(old.values | values)[:MAX_VALUES])
             src = TaintSource(verb=key[0], level=level, reason=key[2], at=now, values=values,
                               target=target, wall=time.time())
             items = [s for s in live if (s.verb, s.level, s.reason, s.target) != key]
