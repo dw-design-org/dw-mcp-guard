@@ -1,6 +1,6 @@
 # Security Assurance & Verification Matrix
 
-This document maps **`dw-mcp-guard`** (`1.3.5`) runtime guarantees directly to its **90 automated stdlib tests** and clarifies exact security boundaries.
+This document maps **`dw-mcp-guard`** (`1.3.6`) runtime guarantees directly to its **96 automated stdlib tests** and clarifies exact security boundaries.
 
 > **Back to overview**: [README](../README.md) · **Policy**: [SECURITY.md](../SECURITY.md)
 
@@ -27,7 +27,7 @@ This document maps **`dw-mcp-guard`** (`1.3.5`) runtime guarantees directly to i
 ## Reproducible Local Verification
 
 ```bash
-# Run all 90 automated stdlib tests under isolated warnings-as-errors check
+# Run all 96 automated stdlib tests under isolated warnings-as-errors check
 python3 -W error::SyntaxWarning -m unittest discover -s tests -v
 
 # Verify zero-dependency import under python3 -I (isolated mode)
