@@ -8,6 +8,7 @@ import hashlib
 import hmac
 import json
 from pathlib import Path
+import os
 import stat
 import threading
 import time
@@ -171,19 +172,38 @@ class ScopedBearerAuth:
             return None
         candidate = hashlib.sha256(token.encode("utf-8")).hexdigest()
 
+        clients = self._current_clients()
+        if clients is None:
+            return None
+        now = time.time()
+        matched: ClientIdentity | None = None
+        for digest, ident, not_after in clients:
+            # constant-time over every entry; expiry checked after the comparison
+            if hmac.compare_digest(candidate, digest) and (not_after is None or now < not_after):
+                matched = ident
+        return matched
+
+    def _current_clients(self) -> list[tuple[str, ClientIdentity, float | None]] | None:
+        """Clients of the token file as it is now (re-checked on every request, so a revocation applies at once).
+
+        Fast path without the lock (one `lstat`) when the file is unchanged; any change, symlink, missing file
+        or error goes through the locked reload, which keeps every fail-closed rule.
+        """
+        try:
+            st = os.lstat(self.tokens_path)
+        except OSError:
+            st = None
+        if st is not None and stat.S_ISREG(st.st_mode):
+            clients, sig = self._clients, self._stat_sig  # read once: the reload replaces both
+            if clients and sig == (st.st_mtime_ns, st.st_ctime_ns, st.st_mode):
+                return clients
         with self._lock:
             try:
                 self._load_unlocked()
             except Exception:  # noqa: BLE001
                 self._clients = []
                 return None
-            now = time.time()
-            matched: ClientIdentity | None = None
-            for digest, ident, not_after in self._clients:
-                # constant-time over every entry; expiry checked after the comparison
-                if hmac.compare_digest(candidate, digest) and (not_after is None or now < not_after):
-                    matched = ident
-            return matched
+            return self._clients
 
     def expiring(self, within_s: float, *, now: float | None = None) -> list[tuple[str, float]]:
         """(client_id, deadline) of current tokens or rotation graces ending within ``within_s`` (for alerts)."""

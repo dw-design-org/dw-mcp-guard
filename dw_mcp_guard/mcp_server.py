@@ -930,6 +930,13 @@ class BoundedThreadingHTTPServer(_ReusableThreadingHTTPServer):
 
     def get_request(self) -> tuple[socket.socket, Any]:
         sock, addr = super().get_request()
+        if sock.family in (socket.AF_INET, socket.AF_INET6):
+            # Responses are written as headers then body: with Nagle on, a keep-alive client's delayed ACK
+            # held the body back ~40 ms per response (measured on DW Core, 2026-12-11).
+            try:
+                sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            except OSError:
+                pass
         if self.ssl_context is not None:
             # Handshake runs later in the worker thread, so a slow client never blocks accept().
             sock = self.ssl_context.wrap_socket(sock, server_side=True, do_handshake_on_connect=False)

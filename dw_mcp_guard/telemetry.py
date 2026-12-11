@@ -7,6 +7,7 @@ import re
 import socket
 import subprocess
 import threading
+import time
 from typing import Callable
 
 DURATION_BUCKETS = (0.1, 0.5, 1.0, 2.0, 5.0, 15.0, 30.0, 60.0)
@@ -30,18 +31,26 @@ def _sanitize_log_field(val: str, limit: int = 120) -> str:
 SYSLOG_SOCKET = "/dev/log"
 _SYSLOG_PRI_USER_NOTICE = 13  # facility user(1) * 8 + notice(5), same as `logger` default
 _TAG_RE = re.compile(r"[^A-Za-z0-9_.-]")
+SINK_RETRY_S = 30.0  # while /dev/log is unavailable, fork `logger` at most this often (never once per line)
 
 
 class SyslogSocketSink:
     """Non-blocking journald sink writing RFC 3164 datagrams to /dev/log (no fork per audit line).
 
-    Falls back to ``/usr/bin/logger`` only when the socket is unavailable, so an audit line is never lost.
+    The socket is tried on every line (a cheap syscall: journald coming back is used at once). While it is
+    unavailable (typically a container without ``/dev/log``), ``/usr/bin/logger`` is forked at most once per
+    ``SINK_RETRY_S`` seconds, carrying the count of lines dropped since; other lines are counted in ``dropped``.
+    Forking on every line cost ~4 ms of a 20-call burst each (busybox ``logger`` even reports success without
+    ``/dev/log``), so a working-looking ``logger`` is rate-limited too.
     """
 
     def __init__(self, path: str = SYSLOG_SOCKET) -> None:
         self.path = path
         self._lock = threading.Lock()
         self._sock: socket.socket | None = None
+        self._unavailable_until = 0.0
+        self.dropped = 0
+        self._dropped_reported = 0
 
     def _connect_unlocked(self) -> socket.socket:
         if self._sock is None:
@@ -62,24 +71,36 @@ class SyslogSocketSink:
             for _ in range(2):  # one reconnect if journald was restarted
                 try:
                     self._connect_unlocked().send(payload)
+                    self._unavailable_until = 0.0
                     return
                 except OSError:
                     if self._sock is not None:
                         self._sock.close()
                     self._sock = None
-        _logger_subprocess_sink(safe_tag, message)
+            now = time.monotonic()
+            if now < self._unavailable_until:
+                self.dropped += 1
+                return
+            self._unavailable_until = now + SINK_RETRY_S
+            pending, self._dropped_reported = self.dropped - self._dropped_reported, self.dropped
+        note = f" (journal socket unavailable: {pending} line(s) dropped since last report)" if pending else ""
+        if not _logger_subprocess_sink(safe_tag, message + note):
+            with self._lock:
+                self.dropped += 1
 
 
-def _logger_subprocess_sink(tag: str, message: str) -> None:
+def _logger_subprocess_sink(tag: str, message: str) -> bool:
+    """Write one line with ``logger``; True only if it reported success."""
     try:
-        subprocess.run(
+        done = subprocess.run(
             ["/usr/bin/logger", "-t", tag, "--", message],
             capture_output=True,
             timeout=3,
             check=False,
         )
     except (OSError, subprocess.SubprocessError):
-        pass
+        return False
+    return done.returncode == 0
 
 
 default_journald_sink = SyslogSocketSink()
